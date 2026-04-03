@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Restaurant — Premium SaaS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--primary:#ff5a1f;--accent:#ff9a1f;--bg:#fff8f2}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;background:var(--bg);overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;width:100%;top:0;z-index:1000;background:linear-gradient(90deg,#ff5a1f,#ff9a1f);padding:15px 30px;color:#fff;display:flex;justify-content:space-between}
+.links a{color:#fff;margin:0 10px;text-decoration:none}
+.cart-btn{background:#fff;color:#ff5a1f;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1603894584373-5ac82b2ae398') center/cover fixed;
+display:flex;align-items:center;justify-content:center;
+color:#fff;text-align:center;position:relative;
+overflow:hidden;
+}
+.hero::before{
+content:"";
+position:absolute;width:100%;height:100%;
+background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.5));
+}
+.hero h1{
+position:relative;
+font-size:3.5rem;
+font-family:'Playfair Display';
+}
+
+.section{padding:100px 30px;text-align:center}
+.fade{opacity:0;transform:translateY(40px);transition:.6s}
+.fade.show{opacity:1;transform:translateY(0)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.1);transition:.4s}
+.card:hover{transform:scale(1.05)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card button{background:linear-gradient(90deg,#ff5a1f,#ff9a1f);color:#fff;border:none;padding:10px;margin:10px;border-radius:8px}
+
+.cart{position:fixed;right:-380px;top:0;width:380px;height:100%;background:#fff;box-shadow:-5px 0 20px rgba(0,0,0,.3);padding:20px;transition:.4s;z-index:2000}
+.cart.open{right:0}
+
+footer{background:#111;color:#fff;text-align:center;padding:40px}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<div>Demo Restaurant</div>
+<div class="links">
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#reviews">Reviews</a>
+</div>
+<button class="cart-btn" onclick="toggleCart()">Cart</button>
+</div>
+
+<section class="hero">
+<div>
+<h1>Ultra Premium Veg Dining</h1>
+<p>Authentic Indian flavors delivered with elegance</p>
+</div>
+</section>
+
+<section class="section fade" id="menu">
+<h2>Menu</h2>
+<div class="grid" id="menuList"></div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Your Cart</h3>
+<div id="items"></div>
+<p id="total">Total AED 0</p>
+<button onclick="checkout()">Checkout</button>
+</div>
+
+<footer>
+<p>Demo Restaurant | Premium Experience</p>
+</footer>
+
+<script>
+const menu=[
+{name:"Paneer Butter Masala",price:25,img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"},
+{name:"Veg Biryani",price:20,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950"}
+];
+
+let cart=[];
+const list=document.getElementById('menuList');
+menu.forEach(i=>{
+list.innerHTML+=`<div class='card fade'><img src='${i.img}'><h3>${i.name}</h3><p>AED ${i.price}</p><button onclick='add(${JSON.stringify(i)})'>Add</button></div>`;
+});
+
+function add(i){cart.push(i);render()}
+function render(){let t=0;let html="";cart.forEach(i=>{t+=i.price;html+=`<div>${i.name}</div>`});document.getElementById('items').innerHTML=html;document.getElementById('total').innerText='Total AED '+t}
+function toggleCart(){document.getElementById('cart').classList.toggle('open')}
+function checkout(){alert('Order placed!')}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('show')}
+});
+},{threshold:0.15});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
