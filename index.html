@@ -3,805 +3,822 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First Hub Consultancy | Global Business Mobility & Immigration</title>
+  <title>coupleprivacy.com</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --ink: #172033;
-      --text: #334155;
-      --muted: #64748b;
-      --blue: #2563eb;
-      --blue-700: #1d4ed8;
-      --blue-900: #1e3a8a;
-      --cyan: #06b6d4;
-      --sky: #e0f2fe;
-      --soft: #f8fbff;
-      --white: #ffffff;
-      --line: rgba(37, 99, 235, 0.15);
-      --shadow: 0 28px 80px rgba(15, 23, 42, 0.14);
-      --shadow-soft: 0 18px 48px rgba(15, 23, 42, 0.08);
-      --radius: 28px;
+      --bg: #0d1022;
+      --bg2: #161336;
+      --card: rgba(23, 20, 54, 0.82);
+      --line: #5f53a5;
+      --text: #f4f1ff;
+      --muted: #cfc8ef;
+      --primary: #7d6bff;
+      --accent: #ff5da2;
+      --ok: #67dfb3;
+      --danger: #ff7c9f;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 5% 4%, rgba(37,99,235,0.12), transparent 32%),
-        radial-gradient(circle at 92% 10%, rgba(6,182,212,0.12), transparent 28%),
-        linear-gradient(180deg, #ffffff 0%, #f8fbff 46%, #eef6ff 100%);
+      margin: 0;
       color: var(--text);
-      overflow-x: hidden;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, #4730a8 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, #8c2f91 0%, transparent 38%),
+        linear-gradient(140deg, var(--bg), var(--bg2));
+      min-height: 100vh;
     }
 
-    body::before {
-      content: "";
+    .hearts {
       position: fixed;
       inset: 0;
-      z-index: -2;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(37,99,235,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,0.035) 1px, transparent 1px);
-      background-size: 58px 58px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.64), transparent 76%);
+      z-index: 0;
+      overflow: hidden;
     }
 
-    a { color: inherit; }
-    img { max-width: 100%; display: block; }
-    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
-
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,0.82);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.24;
+      animation: lift linear infinite;
     }
 
-    nav {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
+    @keyframes lift {
+      from { transform: translateY(0) translateX(0) scale(.9); opacity: 0; }
+      15% { opacity: .28; }
+      to { transform: translateY(-120vh) translateX(30px) scale(1.18); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+      padding: 16px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      align-items: stretch;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--navy);
-      font-weight: 850;
-      letter-spacing: -0.035em;
+      gap: 8px;
+      margin: 0;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.1;
     }
 
-    .brand-mark {
-      width: 42px;
-      height: 42px;
+    .sub {
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
+    .hero-art {
+      border: 1px solid #907fea;
       border-radius: 14px;
+      background: linear-gradient(130deg, #6c4cc7 0%, #cf4f9e 100%);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .art-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 10px;
+      min-height: 96px;
       display: grid;
       place-items: center;
-      color: white;
-      background: linear-gradient(135deg, var(--blue-900), var(--blue), var(--cyan));
-      box-shadow: 0 14px 34px rgba(37,99,235,0.24);
-      font-size: 0.88rem;
     }
 
-    .nav-links {
+    .art-box svg { width: 100%; height: 96px; }
+
+    .tiny {
+      font-size: 12px;
+      color: #f1e9ff;
+      margin: 0;
+    }
+
+    .toolbar {
       display: flex;
-      align-items: center;
-      gap: 30px;
-      list-style: none;
-      color: var(--muted);
-      font-weight: 680;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a { text-decoration: none; transition: 0.2s ease; }
-    .nav-links a:hover { color: var(--blue); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      border-radius: 999px;
-      padding: 13px 21px;
-      border: 1px solid transparent;
-      text-decoration: none;
-      font-weight: 760;
-      font-size: 0.94rem;
-      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      color: white;
-      background: linear-gradient(135deg, var(--blue-900), var(--blue), var(--cyan));
-      box-shadow: 0 17px 38px rgba(37,99,235,0.25);
-    }
-
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 48px rgba(37,99,235,0.32); }
-
-    .btn-light {
-      color: var(--blue-900);
-      background: rgba(255,255,255,0.82);
-      border-color: var(--line);
-      box-shadow: 0 12px 30px rgba(15,23,42,0.06);
-    }
-
-    .btn-light:hover { transform: translateY(-2px); background: white; }
-
-    .hero {
-      position: relative;
-      padding: 92px 0 44px;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -160px;
-      top: 130px;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,99,235,0.14), transparent 68%);
-      z-index: -1;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 58px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      color: var(--blue-900);
-      background: rgba(224,242,254,0.7);
-      border: 1px solid var(--line);
-      font-size: 0.78rem;
-      font-weight: 850;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--blue);
-      box-shadow: 0 0 0 7px rgba(37,99,235,0.12);
-    }
-
-    h1 {
-      color: var(--navy);
-      font-size: clamp(3rem, 6vw, 5.65rem);
-      line-height: 0.96;
-      letter-spacing: -0.075em;
-      margin-bottom: 26px;
-    }
-
-    .accent {
-      background: linear-gradient(135deg, var(--blue-900), var(--blue), var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 1.12rem;
-      line-height: 1.78;
-      max-width: 720px;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
-
-    .trust-row {
-      display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.91rem;
-      font-weight: 680;
     }
 
-    .trust-item { display: inline-flex; align-items: center; gap: 8px; }
-    .trust-item::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
-
-    .visual-stack {
-      position: relative;
-      min-height: 610px;
-    }
-
-    .photo-main {
-      position: absolute;
-      inset: 0 0 auto auto;
-      width: 82%;
-      height: 430px;
-      border-radius: 34px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.8);
-      background: #dbeafe;
-    }
-
-    .photo-main img, .photo-small img { width: 100%; height: 100%; object-fit: cover; }
-
-    .photo-main::after, .photo-small::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(15,23,42,0.16), rgba(37,99,235,0.08));
-    }
-
-    .photo-small {
-      position: absolute;
-      left: 0;
-      bottom: 64px;
-      width: 48%;
-      height: 230px;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      border: 8px solid white;
-      background: #e0f2fe;
-    }
-
-    .dashboard-card {
-      position: absolute;
-      right: 20px;
-      bottom: 0;
-      width: min(390px, 76%);
-      padding: 20px;
-      border-radius: 28px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.88);
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
-    }
-
-    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .dash-title strong { display: block; color: var(--navy); }
-    .dash-title span { color: var(--muted); font-size: 0.82rem; }
-    .pill { color: var(--blue-900); background: #eff6ff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; font-size: 0.76rem; font-weight: 800; }
-
-    .progress-line {
-      height: 9px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progress-line span {
-      display: block;
-      width: 78%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
-      animation: progress 1.4s ease both;
-    }
-
-    @keyframes progress { from { width: 0; } to { width: 78%; } }
-
-    .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .dash-stat { padding: 14px; background: #f8fafc; border-radius: 16px; border: 1px solid rgba(37,99,235,0.1); }
-    .dash-stat b { display: block; color: var(--navy); font-size: 1.18rem; }
-    .dash-stat span { color: var(--muted); font-size: 0.76rem; font-weight: 650; }
-
-    .logo-strip {
-      padding: 28px 0 70px;
-    }
-
-    .strip-card {
+    .layout {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 1px;
-      overflow: hidden;
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background: var(--line);
-      box-shadow: var(--shadow-soft);
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .strip-item {
-      background: rgba(255,255,255,0.84);
-      padding: 24px;
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: rgba(80, 63, 146, 0.28);
+      border: 1px solid #6f62bc;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    h2, h3 { margin: 0 0 8px; }
+    p { margin: 0; }
+
+    label {
+      display: block;
+      margin: 7px 0 6px;
+      font-size: 13px;
+      color: #ece6ff;
+    }
+
+    input, select, button {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #7869ca;
+      background: rgba(30, 21, 62, 0.92);
+      color: var(--text);
+      padding: 10px 11px;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      width: fit-content;
+      min-width: 120px;
+      font-weight: 600;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      border-color: #b08fff;
+      transition: transform .15s ease, filter .2s ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .muted-btn { background: rgba(43, 29, 82, .92); border-color: #7869ca; }
+    .danger-btn { background: linear-gradient(120deg, #9a385f, #b44872); }
+
+    .helper { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .msg { margin-top: 8px; font-size: 13px; min-height: 18px; color: var(--muted); }
+    .ok { color: var(--ok); }
+    .error { color: var(--danger); }
+    .hidden { display: none !important; }
+
+    .quick-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border: 1px solid #7768ca;
+      background: rgba(91, 67, 165, 0.24);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
       text-align: center;
     }
 
-    .strip-item strong { display: block; color: var(--navy); font-size: 1.85rem; letter-spacing: -0.04em; }
-    .strip-item span { color: var(--muted); font-size: 0.86rem; font-weight: 650; }
-
-    section { padding: 82px 0; }
-
-    .section-heading { max-width: 780px; margin-bottom: 42px; }
-    .section-heading.center { margin-inline: auto; text-align: center; }
-    .kicker { color: var(--blue); font-weight: 900; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
-    h2 { color: var(--navy); font-size: clamp(2.1rem, 4vw, 3.45rem); line-height: 1.04; letter-spacing: -0.06em; margin-bottom: 16px; }
-    .section-heading p { color: var(--muted); font-size: 1.05rem; line-height: 1.74; }
-
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-
-    .service-card {
-      position: relative;
-      min-height: 258px;
-      padding: 28px;
-      border-radius: var(--radius);
-      background: rgba(255,255,255,0.86);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    }
-
-    .service-card:hover { transform: translateY(-7px); box-shadow: 0 24px 60px rgba(15,23,42,0.12); border-color: rgba(37,99,235,0.32); }
-
-    .service-card::after {
-      content: "";
-      position: absolute;
-      left: 28px;
-      right: 28px;
-      bottom: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue-900), var(--blue), transparent);
-    }
-
-    .service-no { color: var(--blue); font-weight: 900; font-size: 0.82rem; margin-bottom: 30px; }
-    .service-card h3 { color: var(--navy); font-size: 1.21rem; letter-spacing: -0.03em; margin-bottom: 12px; }
-    .service-card p { color: var(--muted); line-height: 1.66; font-size: 0.96rem; }
-
-    .image-band {
+    .gallery {
+      margin-top: 10px;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
     }
 
-    .image-collage { position: relative; min-height: 480px; }
-    .collage-large, .collage-small {
-      position: absolute;
+    .tile {
+      border: 1px solid #7466c3;
+      border-radius: 12px;
       overflow: hidden;
-      border-radius: 32px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.78);
+      background: rgba(25, 17, 54, .9);
     }
-    .collage-large { inset: 0 10% 70px 0; }
-    .collage-small { width: 45%; height: 215px; right: 0; bottom: 0; border: 8px solid white; }
-    .collage-large img, .collage-small img { width: 100%; height: 100%; object-fit: cover; }
 
-    .content-list { display: grid; gap: 14px; }
-    .content-item {
+    .tile img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #231846;
+    }
+
+    .meta {
+      padding: 8px;
       display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 16px;
-      padding: 20px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.86);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-soft);
-    }
-    .content-icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--blue-900), var(--blue)); font-weight: 900; }
-    .content-item h3 { color: var(--navy); margin-bottom: 6px; letter-spacing: -0.02em; }
-    .content-item p { color: var(--muted); line-height: 1.62; font-size: 0.94rem; }
-
-    .platform-panel {
-      position: relative;
-      padding: 48px;
-      border-radius: 38px;
-      color: white;
-      background:
-        radial-gradient(circle at 86% 8%, rgba(6,182,212,0.34), transparent 32%),
-        linear-gradient(135deg, #0f172a, #1e3a8a 54%, #2563eb);
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      gap: 4px;
+      color: #e0d9fc;
+      font-size: 12px;
     }
 
-    .platform-panel::before {
-      content: "";
-      position: absolute;
-      inset: 24px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,0.1);
-      pointer-events: none;
-    }
-
-    .platform-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: 38px;
-      align-items: center;
-    }
-
-    .platform-panel .kicker { color: rgba(255,255,255,0.72); }
-    .platform-panel h2 { color: white; }
-    .platform-panel p { color: rgba(255,255,255,0.75); line-height: 1.74; }
-
-    .automation-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; }
-    .automation-list li {
+    .tile-actions {
       display: flex;
-      gap: 11px;
-      align-items: flex-start;
-      padding: 15px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.11);
-      border: 1px solid rgba(255,255,255,0.14);
-      font-weight: 720;
-      line-height: 1.38;
-      font-size: 0.92rem;
+      gap: 8px;
+      padding: 0 8px 10px;
+      flex-wrap: wrap;
     }
 
-    .tick { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: white; flex: 0 0 auto; position: relative; }
-    .tick::after { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 4px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
-
-    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
-    .timeline-card {
-      position: relative;
-      min-height: 245px;
-      padding: 26px;
-      border-radius: 26px;
-      background: rgba(255,255,255,0.86);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-soft);
+    .notice {
+      border: 1px dashed #917de4;
+      border-radius: 12px;
+      background: rgba(74, 49, 145, .24);
+      color: #ece2ff;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 10px;
     }
-    .timeline-card::before {
-      counter-increment: step;
-      content: "0" counter(step);
-      display: inline-grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      color: white;
-      background: linear-gradient(135deg, var(--blue-900), var(--blue));
-      font-weight: 900;
-      margin-bottom: 24px;
-    }
-    .timeline-card h3 { color: var(--navy); letter-spacing: -0.03em; margin-bottom: 10px; }
-    .timeline-card p { color: var(--muted); line-height: 1.64; font-size: 0.94rem; }
 
-    .final-cta {
+    .steps {
+      margin-top: 8px;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 32px;
-      align-items: center;
-      padding: 58px;
-      border-radius: 38px;
-      background: white;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      position: relative;
-    }
-    .final-cta::after { content: ""; position: absolute; right: -130px; top: -140px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,0.16), transparent 67%); }
-    .final-cta > * { position: relative; }
-    .final-cta p { color: var(--muted); line-height: 1.68; max-width: 740px; }
-
-    footer { padding: 34px 0; border-top: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,0.72); }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 1020px) {
-      .hero-grid, .image-band, .platform-grid, .final-cta { grid-template-columns: 1fr; }
-      .visual-stack { min-height: 560px; }
-      .service-grid { grid-template-columns: repeat(2, 1fr); }
-      .timeline { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
+      gap: 8px;
     }
 
-    @media (max-width: 680px) {
-      .container { width: min(100% - 30px, 1180px); }
-      nav .btn-light { display: none; }
-      .hero { padding-top: 62px; }
-      .hero-actions .btn { width: 100%; }
-      .service-grid, .timeline, .automation-list, .strip-card, .dash-grid { grid-template-columns: 1fr; }
-      .visual-stack { min-height: auto; display: grid; gap: 16px; }
-      .photo-main, .photo-small, .dashboard-card { position: relative; width: 100%; height: auto; inset: auto; border-radius: 24px; }
-      .photo-main { height: 320px; }
-      .photo-small { height: 220px; border: 0; }
-      .image-collage { min-height: auto; display: grid; gap: 16px; }
-      .collage-large, .collage-small { position: relative; inset: auto; width: 100%; height: 280px; border: 0; }
-      .platform-panel, .final-cta { padding: 30px; border-radius: 28px; }
-      h1 { font-size: 3rem; }
+    .step {
+      border: 1px solid #7263c1;
+      border-radius: 10px;
+      padding: 8px;
+      background: rgba(54, 39, 107, .3);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .layout, .auth-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .stats, .quick-features { grid-template-columns: 1fr; }
+      button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="nav-wrap">
-    <div class="container">
-      <nav>
-        <a href="#home" class="brand">
-          <span class="brand-mark">FH</span>
-          <span>First Hub Consultancy</span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#mobility">Mobility</a></li>
-          <li><a href="#platform">Platform</a></li>
-          <li><a href="#process">Process</a></li>
-        </ul>
-        <a href="#contact" class="btn btn-primary">Book consultation</a>
-      </nav>
-    </div>
-  </header>
+  <div id="hearts" class="hearts"></div>
 
-  <main id="home">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Automated global immigration & business visas</div>
-          <h1>Global work permits and business mobility, <span class="accent">managed professionally.</span></h1>
-          <p class="lead">
-            First Hub Consultancy helps businesses obtain work permits, business visas and residency approvals worldwide. We manage immigration compliance, document preparation, government liaison and renewals through a technology-driven service supported by experienced global mobility experts.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Start your case</a>
-            <a href="#services" class="btn btn-light">Explore services</a>
+  <div class="app">
+    <section class="card hero">
+      <div>
+        <h1 class="brand">💘 coupleprivacy.com</h1>
+        <p class="sub">Secure memories for couples — upload, view, and download your photos with private account access.</p>
+
+        <div class="quick-features">
+          <div class="chip">Login Required</div>
+          <div class="chip">1.5GB Included/User</div>
+          <div class="chip">$10 per GB / year overage</div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-grid">
+          <div class="art-box">
+            <svg viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg" aria-label="couple art one">
+              <rect width="160" height="96" fill="none"/>
+              <circle cx="56" cy="36" r="13" fill="#ffd7c7"/>
+              <circle cx="102" cy="36" r="13" fill="#ffd7c7"/>
+              <path d="M39 72c7-14 25-14 32 0" stroke="#ffd7c7" stroke-width="10" fill="none"/>
+              <path d="M85 72c7-14 25-14 32 0" stroke="#ffd7c7" stroke-width="10" fill="none"/>
+              <path d="M79 16c8-11 24-4 18 9-6 11-18 16-18 16s-12-5-18-16c-6-13 10-20 18-9z" fill="#ff6ca6"/>
+            </svg>
           </div>
-          <div class="trust-row">
-            <span class="trust-item">Visas & residency</span>
-            <span class="trust-item">Right-to-work checks</span>
-            <span class="trust-item">Employer compliance</span>
-            <span class="trust-item">Remote workforce support</span>
+          <div class="art-box">
+            <svg viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg" aria-label="couple art two">
+              <rect width="160" height="96" fill="none"/>
+              <path d="M28 66c10-21 29-26 40-12 11-14 30-9 41 12" stroke="#ffe0ee" stroke-width="10" fill="none"/>
+              <circle cx="65" cy="34" r="11" fill="#ffd7c7"/>
+              <circle cx="95" cy="34" r="11" fill="#ffd7c7"/>
+              <path d="M80 20l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffef9e"/>
+            </svg>
+          </div>
+          <div class="art-box">
+            <svg viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg" aria-label="couple art three">
+              <rect width="160" height="96" fill="none"/>
+              <rect x="23" y="28" width="114" height="42" rx="10" fill="#f9ecff"/>
+              <text x="80" y="54" text-anchor="middle" font-size="18" fill="#8a57c9" font-family="Arial">Together</text>
+              <path d="M80 14c8-11 24-4 18 9-6 11-18 16-18 16s-12-5-18-16c-6-13 10-20 18-9z" fill="#ff6ca6"/>
+            </svg>
           </div>
         </div>
-
-        <div class="visual-stack reveal">
-          <div class="photo-main">
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=80" alt="Professional business consultation meeting">
-          </div>
-          <div class="photo-small">
-            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Business professionals shaking hands">
-          </div>
-          <div class="dashboard-card">
-            <div class="dash-top">
-              <div class="dash-title"><strong>Mobility case status</strong><span>Automated compliance tracking</span></div>
-              <span class="pill">Live</span>
-            </div>
-            <div class="progress-line"><span></span></div>
-            <div class="dash-grid">
-              <div class="dash-stat"><b>78%</b><span>Case ready</span></div>
-              <div class="dash-stat"><b>12</b><span>Documents</span></div>
-              <div class="dash-stat"><b>4</b><span>Authorities</span></div>
-            </div>
-          </div>
-        </div>
+        <p class="tiny">Visuals are now embedded SVG (no broken image links).</p>
       </div>
     </section>
 
-    <div class="logo-strip">
-      <div class="container">
-        <div class="strip-card reveal">
-          <div class="strip-item"><strong>180+</strong><span>Jurisdictions supported</span></div>
-          <div class="strip-item"><strong>24/7</strong><span>Case visibility</span></div>
-          <div class="strip-item"><strong>AI</strong><span>Smart assessments</span></div>
-          <div class="strip-item"><strong>End-to-end</strong><span>Expert handling</span></div>
-        </div>
+    <section class="card toolbar">
+      <div>
+        <h3>Get started quickly</h3>
+        <p class="helper">Create your account and login. Password recovery stays hidden unless you ask for it.</p>
       </div>
-    </div>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-heading center reveal">
-          <div class="kicker">Complete global mobility support</div>
-          <h2>Business immigration services for companies of every size.</h2>
-          <p>
-            Businesses rely on our technology-driven services to mobilise their workforce across borders. From short-term assignments and new office setup to global remote teams, we simplify immigration while helping you remain compliant with local laws.
-          </p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card reveal">
-            <div class="service-no">01</div>
-            <h3>Right to Work & Visa Assessment</h3>
-            <p>Assess employee visa options and receive clear requirements, timelines, eligibility guidance and application processes before deployment.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">02</div>
-            <h3>Travel Compliance Assistant Tool</h3>
-            <p>Support international travel and remote work with compliance guidance for business visits, short-term work and location-specific immigration rules.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">03</div>
-            <h3>Global Work Permits & Business Visas</h3>
-            <p>Manage work permits, business visas, residency permits and mobility documentation across multiple countries and employee categories.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">04</div>
-            <h3>Sponsor Licence & Skilled Worker Visas</h3>
-            <p>Assist employers with sponsor licence requirements, skilled worker routes, employee sponsorship and immigration compliance obligations.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">05</div>
-            <h3>Dependants & Multiple Visa Applications</h3>
-            <p>Coordinate dependant applications, family immigration, multi-country visa requirements and employee relocation support.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">06</div>
-            <h3>Document Procurement</h3>
-            <p>Collect, review, procure and organise supporting documents required for visa, residency, work permit and compliance applications.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">07</div>
-            <h3>Government Liaison Worldwide</h3>
-            <p>Coordinate with government departments, immigration authorities and relevant agencies to support smoother application handling.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">08</div>
-            <h3>Apostille & Legalisation of Documents</h3>
-            <p>Arrange official certification, legalisation and apostille support for documents required by foreign authorities.</p>
-          </article>
-          <article class="service-card reveal">
-            <div class="service-no">09</div>
-            <h3>Deregistration & Residence Permit Support</h3>
-            <p>Support deregistration of work and residence permits, departure requirements and post-assignment compliance obligations.</p>
-          </article>
-        </div>
-      </div>
+      <button id="logoutBtn" class="muted-btn hidden">Logout</button>
     </section>
 
-    <section id="mobility">
-      <div class="container image-band">
-        <div class="image-collage reveal">
-          <div class="collage-large">
-            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=80" alt="Modern corporate office workspace">
-          </div>
-          <div class="collage-small">
-            <img src="https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=800&q=80" alt="Professional team planning international business">
-          </div>
+    <section class="card notice">
+      This single-file version is a frontend demo. For production-grade security and real email delivery, add backend authentication,
+      encrypted cloud storage, HTTPS, server-side validation, and trusted transactional email infrastructure.
+    </section>
+
+    <section id="authSection" class="card">
+      <h2>Account Access</h2>
+      <div class="auth-grid">
+        <div>
+          <h3>Create account</h3>
+          <label for="registerUser">User ID</label>
+          <input id="registerUser" placeholder="e.g. couple_arjun_riya" minlength="4" maxlength="40" />
+
+          <label for="registerEmail">Email ID</label>
+          <input id="registerEmail" type="email" placeholder="you@example.com" />
+
+          <label for="registerPass">Password</label>
+          <input id="registerPass" type="password" minlength="8" placeholder="Minimum 8 characters" />
+
+          <label for="securityQuestion">Security question</label>
+          <select id="securityQuestion">
+            <option value="">Select a question</option>
+            <option>What is your favorite memory place?</option>
+            <option>What is your first trip city together?</option>
+            <option>What is your partner nickname?</option>
+          </select>
+
+          <label for="securityAnswer">Security answer</label>
+          <input id="securityAnswer" placeholder="Answer (case-insensitive)" />
+
+          <button id="registerBtn">Create Account</button>
+          <div id="registerMsg" class="msg"></div>
         </div>
 
-        <div class="reveal">
-          <div class="section-heading">
-            <div class="kicker">Why companies choose us</div>
-            <h2>Built for expansion, remote work and cross-border operations.</h2>
-            <p>
-              Our solutions support international remote work strategies by ensuring full compliance with local immigration laws and regulations. Your teams can operate globally while your business keeps control of risk, documentation and deadlines.
-            </p>
-          </div>
+        <div>
+          <h3>Login</h3>
+          <label for="loginUser">User ID</label>
+          <input id="loginUser" placeholder="Your user ID" />
 
-          <div class="content-list">
-            <div class="content-item reveal">
-              <div class="content-icon">01</div>
-              <div><h3>Remote-first compliance</h3><p>Support international remote work and temporary assignments with structured immigration checks and destination-specific guidance.</p></div>
-            </div>
-            <div class="content-item reveal">
-              <div class="content-icon">02</div>
-              <div><h3>New market entry</h3><p>Help establish new offices, transfer employees and prepare compliant immigration routes for international growth.</p></div>
-            </div>
-            <div class="content-item reveal">
-              <div class="content-icon">03</div>
-              <div><h3>Expert-backed automation</h3><p>Automated workflows reduce manual delays while experienced consultants manage complex rules, filings and authority liaison.</p></div>
-            </div>
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" placeholder="Your password" />
+
+          <button id="loginBtn">Login</button>
+
+          <div style="height:8px"></div>
+          <button id="showRecoveryBtn" class="muted-btn">Forgot password / user ID?</button>
+
+          <div id="loginMsg" class="msg"></div>
+
+          <div class="steps">
+            <div class="step"><strong>Step 1:</strong> Create account with email + security question.</div>
+            <div class="step"><strong>Step 2:</strong> Login and upload original-pixel images.</div>
+            <div class="step"><strong>Step 3:</strong> Download any uploaded photo whenever needed.</div>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="platform">
-      <div class="container">
-        <div class="platform-panel reveal">
-          <div class="platform-grid">
-            <div>
-              <div class="kicker">AI-powered SaaS platform</div>
-              <h2>Automate legal, regulatory and immigration case workflows.</h2>
-              <p>
-                First Hub Consultancy’s advanced platform simplifies the management of international employees, improves visibility across cases and helps businesses stay agile in a remote-first world. Your team focuses on growth while we handle visas, immigration and compliance complexity.
-              </p>
-            </div>
-
-            <ul class="automation-list">
-              <li><span class="tick"></span> Right to work and visa assessment</li>
-              <li><span class="tick"></span> Travel compliance assistant tool</li>
-              <li><span class="tick"></span> Global work permits and business visas</li>
-              <li><span class="tick"></span> Sponsor licence and skilled worker visas</li>
-              <li><span class="tick"></span> Dependant and multiple visa applications</li>
-              <li><span class="tick"></span> Document procurement and review</li>
-              <li><span class="tick"></span> Government liaison worldwide</li>
-              <li><span class="tick"></span> Apostille and document legalisation</li>
-              <li><span class="tick"></span> Deregistration of work and residence permits</li>
-              <li><span class="tick"></span> Continuous visa renewals and expert support</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="container">
-        <div class="section-heading center reveal">
-          <div class="kicker">Structured delivery process</div>
-          <h2>A professional workflow for smooth global immigration.</h2>
-          <p>
-            Every case is managed through a disciplined process combining eligibility assessment, document control, expert review, authority coordination and ongoing renewal management.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-card reveal">
-            <h3>Assess</h3>
-            <p>We review the employee profile, destination requirements, right-to-work status and most suitable visa or work permit route.</p>
-          </div>
-          <div class="timeline-card reveal">
-            <h3>Prepare</h3>
-            <p>Required documents are collected, checked, procured, legalised and organised for a complete application file.</p>
-          </div>
-          <div class="timeline-card reveal">
-            <h3>Submit</h3>
-            <p>Our experts coordinate submissions, government liaison, updates and application follow-ups across relevant authorities.</p>
-          </div>
-          <div class="timeline-card reveal">
-            <h3>Maintain</h3>
-            <p>We monitor permit expiry, visa renewals, deregistration obligations and ongoing immigration compliance after approval.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="final-cta reveal">
+      <div id="recoverySection" class="hidden" style="margin-top:12px;border-top:1px solid #6e60bc;padding-top:12px;">
+        <h3>Recovery Center</h3>
+        <div class="layout">
           <div>
-            <div class="kicker">Start your global mobility case</div>
-            <h2>Move your workforce worldwide with confidence and control.</h2>
-            <p>
-              Get expert support for work permits, business visas, residency, sponsor licence compliance, dependant applications, legalisation and continuous renewal management.
-            </p>
+            <label for="recoverEmail">Recover User ID by Email</label>
+            <input id="recoverEmail" type="email" placeholder="Registered email" />
+            <button id="recoverUserBtn" class="muted-btn">Find User ID</button>
           </div>
-          <a href="mailto:info@firsthubconsultancy.com" class="btn btn-primary">Book consultation</a>
+
+          <div>
+            <label for="forgotUser">User ID (for password reset)</label>
+            <input id="forgotUser" placeholder="Enter user ID" />
+
+            <label for="forgotEmail">Registered email</label>
+            <input id="forgotEmail" type="email" placeholder="Registered email" />
+
+            <label for="forgotAnswer">Security answer</label>
+            <input id="forgotAnswer" placeholder="Your security answer" />
+
+            <label for="newPassword">New password</label>
+            <input id="newPassword" type="password" minlength="8" placeholder="New password" />
+
+            <button id="resetBtn" class="muted-btn">Reset Password</button>
+          </div>
         </div>
+
+        <div id="recoveryMsg" class="msg"></div>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <div class="container footer-row">
-      <a href="#home" class="brand"><span class="brand-mark">FH</span><span>First Hub Consultancy</span></a>
-      <p>© 2026 First Hub Consultancy. Global immigration, visas and compliance support.</p>
-    </div>
-  </footer>
+    <section id="vaultSection" class="hidden">
+      <div class="card">
+        <h2>Welcome, <span id="currentUserLabel"></span> 💜</h2>
+        <p class="helper">Private vault unlocked. Upload in real pixels and download anytime.</p>
+
+        <div class="stats" style="margin-top:10px;">
+          <div class="stat"><strong>Used</strong><br /><span id="usedBytes">0 MB</span></div>
+          <div class="stat"><strong>Included</strong><br />1.5 GB per user</div>
+          <div class="stat"><strong>Overage</strong><br /><span id="billingInfo">$0.00 / year</span></div>
+        </div>
+      </div>
+
+      <div class="card layout">
+        <div>
+          <h3>Upload images</h3>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+          <p class="helper" style="margin-top:8px;">Image resolution is preserved in storage (no resize applied).</p>
+          <div id="uploadMsg" class="msg"></div>
+        </div>
+        <div>
+          <h3>Plan details</h3>
+          <p class="helper">Each account includes <strong>1.5GB</strong>. Additional storage is calculated at
+            <strong>$10 per GB / year</strong> and shown live below your usage.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Your images</h3>
+        <p class="helper">Use download button on any tile.</p>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </section>
+  </div>
 
   <script>
-    const revealItems = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
+    const MAX_FREE_BYTES = Math.floor(1.5 * 1024 * 1024 * 1024);
+    const PRICE_PER_GB_YEAR = 10;
+
+    const DB_NAME = 'coupleprivacyDB';
+    const STORE_NAME = 'images';
+    let db;
+
+    const authSection = document.getElementById('authSection');
+    const vaultSection = document.getElementById('vaultSection');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const showRecoveryBtn = document.getElementById('showRecoveryBtn');
+    const recoverySection = document.getElementById('recoverySection');
+
+    const registerMsg = document.getElementById('registerMsg');
+    const loginMsg = document.getElementById('loginMsg');
+    const recoveryMsg = document.getElementById('recoveryMsg');
+    const uploadMsg = document.getElementById('uploadMsg');
+
+    const usedBytesEl = document.getElementById('usedBytes');
+    const billingInfoEl = document.getElementById('billingInfo');
+    const galleryEl = document.getElementById('gallery');
+    const currentUserLabel = document.getElementById('currentUserLabel');
+
+    function addHearts() {
+      const container = document.getElementById('hearts');
+      for (let i = 0; i < 20; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = i % 2 ? '💞' : '💜';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = (14 + Math.random() * 18).toFixed(0) + 'px';
+        h.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
+        h.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+        container.appendChild(h);
+      }
+    }
+
+    function setMsg(el, text, type = '') {
+      el.textContent = text;
+      el.className = `msg ${type}`.trim();
+    }
+
+    function normalize(text) {
+      return (text || '').trim().toLowerCase();
+    }
+
+    function fmtBytes(bytes) {
+      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+      let num = bytes;
+      let i = 0;
+      while (num >= 1024 && i < units.length - 1) {
+        num /= 1024;
+        i++;
+      }
+      return `${num.toFixed(i === 0 ? 0 : 2)} ${units[i]}`;
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('cp_users_v3') || '{}');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('cp_users_v3', JSON.stringify(users));
+    }
+
+    function setCurrentUser(userId) {
+      if (userId) sessionStorage.setItem('cp_current_user', userId);
+      else sessionStorage.removeItem('cp_current_user');
+    }
+
+    function getCurrentUser() {
+      return sessionStorage.getItem('cp_current_user') || '';
+    }
+
+    async function sha256(text) {
+      const bytes = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function overageCostPerYear(bytesUsed) {
+      const extra = Math.max(0, bytesUsed - MAX_FREE_BYTES);
+      return (extra / (1024 * 1024 * 1024)) * PRICE_PER_GB_YEAR;
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains(STORE_NAME)) {
+            const store = idb.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            store.createIndex('by_user', 'userId', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
-    }, { threshold: 0.12 });
+    }
 
-    revealItems.forEach((item, index) => {
-      item.style.transitionDelay = `${Math.min(index * 42, 320)}ms`;
-      revealObserver.observe(item);
+    function addImage(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).add(record);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAllUserImages(userId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).index('by_user').getAll(IDBKeyRange.only(userId));
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getUsage(userId) {
+      const images = await getAllUserImages(userId);
+      return images.reduce((sum, i) => sum + (i.byteSize || 0), 0);
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function downloadDataUrl(dataUrl, fileName) {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = fileName || 'image';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function welcomeMailto(email, userId) {
+      const subject = encodeURIComponent('Welcome to CouplePrivacy');
+      const body = encodeURIComponent(`Hello ${userId},\n\nWelcome to coupleprivacy.com 💘\nYour account is created successfully.`);
+      window.open(`mailto:${email}?subject=${subject}&body=${body}`, '_blank');
+    }
+
+    async function renderUsage() {
+      const uid = getCurrentUser();
+      if (!uid) return;
+      const used = await getUsage(uid);
+      usedBytesEl.textContent = fmtBytes(used);
+      billingInfoEl.textContent = `$${overageCostPerYear(used).toFixed(2)} / year`;
+    }
+
+    async function renderGallery() {
+      const uid = getCurrentUser();
+      if (!uid) return;
+
+      const images = await getAllUserImages(uid);
+      galleryEl.innerHTML = '';
+
+      if (!images.length) {
+        galleryEl.innerHTML = '<div class="msg">No images uploaded yet.</div>';
+        return;
+      }
+
+      for (const item of images.sort((a, b) => b.createdAt - a.createdAt)) {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+
+        const safeName = item.name || 'photo';
+        tile.innerHTML = `
+          <img src="${item.dataUrl}" alt="${safeName}" />
+          <div class="meta">
+            <div><strong>${safeName}</strong></div>
+            <div>${item.width} × ${item.height}px</div>
+            <div>${fmtBytes(item.byteSize || 0)}</div>
+          </div>
+          <div class="tile-actions">
+            <button class="muted-btn dl">Download</button>
+          </div>
+        `;
+
+        tile.querySelector('.dl').addEventListener('click', () => {
+          downloadDataUrl(item.dataUrl, safeName);
+        });
+
+        galleryEl.appendChild(tile);
+      }
+    }
+
+    async function setAuthUI() {
+      const user = getCurrentUser();
+      if (!user) {
+        authSection.classList.remove('hidden');
+        vaultSection.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        return;
+      }
+
+      authSection.classList.add('hidden');
+      vaultSection.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+      currentUserLabel.textContent = user;
+      await renderUsage();
+      await renderGallery();
+    }
+
+    showRecoveryBtn.addEventListener('click', () => {
+      recoverySection.classList.toggle('hidden');
+      showRecoveryBtn.textContent = recoverySection.classList.contains('hidden')
+        ? 'Forgot password / user ID?'
+        : 'Hide recovery';
     });
 
-    const panel = document.querySelector('.dashboard-card');
-    window.addEventListener('mousemove', (event) => {
-      if (!panel || window.innerWidth < 1020) return;
-      const x = (event.clientX / window.innerWidth - 0.5) * 7;
-      const y = (event.clientY / window.innerHeight - 0.5) * -7;
-      panel.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg)`;
+    document.getElementById('registerBtn').addEventListener('click', async () => {
+      const userId = document.getElementById('registerUser').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const pass = document.getElementById('registerPass').value;
+      const question = document.getElementById('securityQuestion').value;
+      const answer = document.getElementById('securityAnswer').value.trim();
+
+      if (userId.length < 4) return setMsg(registerMsg, 'User ID must be at least 4 characters.', 'error');
+      if (!/^\S+@\S+\.\S+$/.test(email)) return setMsg(registerMsg, 'Please enter a valid email.', 'error');
+      if (pass.length < 8) return setMsg(registerMsg, 'Password must be at least 8 characters.', 'error');
+      if (!question) return setMsg(registerMsg, 'Please select a security question.', 'error');
+      if (answer.length < 2) return setMsg(registerMsg, 'Please enter security answer.', 'error');
+
+      const users = getUsers();
+      if (users[userId]) return setMsg(registerMsg, 'User ID already exists.', 'error');
+
+      users[userId] = {
+        email,
+        passwordHash: await sha256(pass),
+        securityQuestion: question,
+        securityAnswerHash: await sha256(normalize(answer)),
+        createdAt: Date.now()
+      };
+      saveUsers(users);
+
+      setMsg(registerMsg, 'Account created. Welcome mail compose opened.', 'ok');
+      welcomeMailto(email, userId);
     });
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const uid = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const users = getUsers();
+
+      if (!users[uid]) return setMsg(loginMsg, 'User not found.', 'error');
+
+      const hash = await sha256(pass);
+      if (hash !== users[uid].passwordHash) return setMsg(loginMsg, 'Incorrect password.', 'error');
+
+      setCurrentUser(uid);
+      setMsg(loginMsg, 'Login successful.', 'ok');
+      await setAuthUI();
+    });
+
+    document.getElementById('recoverUserBtn').addEventListener('click', () => {
+      const email = normalize(document.getElementById('recoverEmail').value);
+      if (!email) return setMsg(recoveryMsg, 'Please enter email.', 'error');
+
+      const users = getUsers();
+      const matches = Object.keys(users).filter(uid => normalize(users[uid].email) === email);
+      if (!matches.length) return setMsg(recoveryMsg, 'No account found for this email.', 'error');
+
+      setMsg(recoveryMsg, `User ID(s): ${matches.join(', ')}`, 'ok');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', async () => {
+      const uid = document.getElementById('forgotUser').value.trim();
+      const email = normalize(document.getElementById('forgotEmail').value);
+      const answer = document.getElementById('forgotAnswer').value;
+      const newPass = document.getElementById('newPassword').value;
+
+      if (newPass.length < 8) return setMsg(recoveryMsg, 'New password must be at least 8 characters.', 'error');
+
+      const users = getUsers();
+      const user = users[uid];
+      if (!user) return setMsg(recoveryMsg, 'User ID not found.', 'error');
+      if (normalize(user.email) !== email) return setMsg(recoveryMsg, 'Email does not match this user.', 'error');
+
+      const answerHash = await sha256(normalize(answer));
+      if (answerHash !== user.securityAnswerHash) {
+        return setMsg(recoveryMsg, `Wrong answer. Hint question: ${user.securityQuestion}`, 'error');
+      }
+
+      user.passwordHash = await sha256(newPass);
+      user.updatedAt = Date.now();
+      users[uid] = user;
+      saveUsers(users);
+      setMsg(recoveryMsg, 'Password reset successful. Please login now.', 'ok');
+    });
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const uid = getCurrentUser();
+      if (!uid) return;
+
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      setMsg(uploadMsg, 'Uploading images...', '');
+      let used = await getUsage(uid);
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+
+        const dataUrl = await readFileAsDataURL(file);
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = dataUrl;
+        });
+
+        await addImage({
+          userId: uid,
+          name: file.name,
+          byteSize: file.size,
+          type: file.type,
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+          dataUrl,
+          createdAt: Date.now()
+        });
+
+        used += file.size;
+      }
+
+      const charge = overageCostPerYear(used);
+      setMsg(uploadMsg, `Upload complete. Current overage: $${charge.toFixed(2)} / year`, charge > 0 ? 'error' : 'ok');
+      await renderUsage();
+      await renderGallery();
+      e.target.value = '';
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      setCurrentUser('');
+      await setAuthUI();
+    });
+
+    (async function init() {
+      addHearts();
+      try {
+        db = await openDB();
+        await setAuthUI();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to initialize local DB. Use a modern browser.');
+      }
+    })();
   </script>
 </body>
 </html>
